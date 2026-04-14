@@ -1,33 +1,21 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <phpunit
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.5/phpunit.xsd"
-	bootstrap="tests/bootstrap.php"
+	bootstrap="test/php/bootstrap.php"
 	backupGlobals="false"
 	colors="true"
 	convertErrorsToExceptions="true"
 	convertNoticesToExceptions="true"
 	convertWarningsToExceptions="true"
-	verbose="true"
+	beStrictAboutTestsThatDoNotTestAnything="true"
 >
 	<testsuites>
 		<testsuite name="unit">
-			<directory suffix=".php">./tests/unit</directory>
+			<directory suffix="Test.php">tests/php/unit</directory>
 		</testsuite>
 		<testsuite name="integration">
-			<directory suffix=".php">./tests/integration</directory>
+			<directory suffix="Test.php">tests/php/integration</directory>
 		</testsuite>
 	</testsuites>
-
-	<coverage>
-		<include>
-			<directory suffix=".php">./telex-season-timeline.php</directory>
-			<file>./src/render.php</file>
-			<file>./demo-data.php</file>
-		</include>
-	</coverage>
-
 	<php>
-		<const name="WP_TESTS_MULTISITE" value="0" />
+		<const name="WP_TESTS_PHPUNIT_POLYFILLS_PATH" value="vendor/yoast/phpunit-polyfills"/>
 	</php>
 </phpunit>

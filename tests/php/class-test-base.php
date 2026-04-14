@@ -111,9 +111,9 @@ abstract class Telex_Season_Timeline_Test_Base extends WP_UnitTestCase {
 	protected function create_production( string $title, int $season_id = 0 ): array {
 		$post_id = self::factory()->post->create(
 			array(
-				'post_type'   => 'ft_production',
-				'post_title'  => $title,
-				'post_status' => 'publish',
+				'post_type'    => 'ft_production',
+				'post_title'   => $title,
+				'post_status'  => 'publish',
 				'post_excerpt' => 'Test excerpt for ' . $title,
 			)
 		);

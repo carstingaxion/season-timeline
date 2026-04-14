@@ -3,7 +3,7 @@
  *
  * Verifies the month axis rendering and optional today marker.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -26,15 +26,15 @@ describe( 'TimelineAxis', () => {
 	} );
 
 	it( 'should position month labels with correct left offset', () => {
-		const markers = [
-			{ label: 'Sep 2025', left: 10 },
-		];
+		const markers = [ { label: 'Sep 2025', left: 10 } ];
 
 		const { container } = render(
 			<TimelineAxis monthMarkers={ markers } todayLeft={ null } />
 		);
 
-		const label = container.querySelector( '.telex-season-timeline__month-label' );
+		const label = container.querySelector(
+			'.telex-season-timeline__month-label'
+		);
 		expect( label.style.left ).toBe( '10%' );
 	} );
 
@@ -55,7 +55,9 @@ describe( 'TimelineAxis', () => {
 			<TimelineAxis monthMarkers={ [] } todayLeft={ 65 } />
 		);
 
-		const marker = container.querySelector( '.telex-season-timeline__today-marker' );
+		const marker = container.querySelector(
+			'.telex-season-timeline__today-marker'
+		);
 		expect( marker.style.left ).toBe( '65%' );
 	} );
 
@@ -74,7 +76,9 @@ describe( 'TimelineAxis', () => {
 			<TimelineAxis monthMarkers={ [] } todayLeft={ null } />
 		);
 
-		const labels = container.querySelectorAll( '.telex-season-timeline__month-label' );
+		const labels = container.querySelectorAll(
+			'.telex-season-timeline__month-label'
+		);
 		expect( labels ).toHaveLength( 0 );
 	} );
 } );

@@ -3,7 +3,7 @@
  *
  * Verifies the custom hook that fetches productions for a season.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -35,7 +35,12 @@ describe( 'useProductions', () => {
 
 	it( 'should fetch productions when seasonId is provided', async () => {
 		const mockProductions = [
-			{ id: 1, title: 'West Side Story', start_date: '2025-09-12', end_date: '2025-09-21' },
+			{
+				id: 1,
+				title: 'West Side Story',
+				start_date: '2025-09-12',
+				end_date: '2025-09-21',
+			},
 		];
 		apiFetch.mockResolvedValue( mockProductions );
 

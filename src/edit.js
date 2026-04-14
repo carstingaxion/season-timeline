@@ -6,7 +6,7 @@
  * useEventTaxonomies) to presentational components (InspectorSettings,
  * TimelinePreview) and WordPress block primitives (Placeholder, Spinner).
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -143,30 +143,26 @@ export default function Edit( { attributes, setAttributes } ) {
 			) }
 
 			{ /* Empty state. */ }
-			{ seasonId > 0 &&
-				! loading &&
-				! hasValidProductions && (
-					<div className="telex-season-timeline__empty">
-						<p>
-							{ __(
-								'No productions with performance dates found for this season.',
-								'telex-season-timeline'
-							) }
-						</p>
-					</div>
-				) }
+			{ seasonId > 0 && ! loading && ! hasValidProductions && (
+				<div className="telex-season-timeline__empty">
+					<p>
+						{ __(
+							'No productions with performance dates found for this season.',
+							'telex-season-timeline'
+						) }
+					</p>
+				</div>
+			) }
 
 			{ /* Timeline preview. */ }
-			{ seasonId > 0 &&
-				! loading &&
-				hasValidProductions && (
-					<TimelinePreview
-						productions={ productions }
-						orderBy={ orderBy }
-						order={ order }
-						upcomingOnly={ upcomingOnly }
-					/>
-				) }
+			{ seasonId > 0 && ! loading && hasValidProductions && (
+				<TimelinePreview
+					productions={ productions }
+					orderBy={ orderBy }
+					order={ order }
+					upcomingOnly={ upcomingOnly }
+				/>
+			) }
 		</div>
 	);
 }

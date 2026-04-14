@@ -7,7 +7,7 @@
  *
  * Written in plain JavaScript (IIFE) — no framework dependencies.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 ( function () {
@@ -19,7 +19,7 @@
 	 * @since 0.1.0
 	 * @type {string}
 	 */
-	var BLOCK_SELECTOR = '.wp-block-telex-block-telex-season-timeline';
+	const BLOCK_SELECTOR = '.wp-block-telex-block-telex-season-timeline';
 
 	/**
 	 * IntersectionObserver root margin for lazy initialisation.
@@ -30,7 +30,7 @@
 	 * @since 0.1.0
 	 * @type {string}
 	 */
-	var OBSERVER_MARGIN = '200px';
+	const OBSERVER_MARGIN = '200px';
 
 	/**
 	 * Reads the --telex-label-offset CSS custom property from the block element.
@@ -44,9 +44,15 @@
 	 * @return {number} The label offset in pixels.
 	 */
 	function getLabelOffset( block ) {
-		var styles = getComputedStyle( block );
-		var labelWidth = parseInt( styles.getPropertyValue( '--telex-label-width' ), 10 );
-		var labelGap = parseInt( styles.getPropertyValue( '--telex-label-gap' ), 10 );
+		const styles = getComputedStyle( block );
+		const labelWidth = parseInt(
+			styles.getPropertyValue( '--telex-label-width' ),
+			10
+		);
+		const labelGap = parseInt(
+			styles.getPropertyValue( '--telex-label-gap' ),
+			10
+		);
 
 		if ( ! isNaN( labelWidth ) && ! isNaN( labelGap ) ) {
 			return labelWidth + labelGap;
@@ -70,7 +76,7 @@
 	 */
 	function init() {
 		/** @type {NodeList} */
-		var blocks = document.querySelectorAll( BLOCK_SELECTOR );
+		const blocks = document.querySelectorAll( BLOCK_SELECTOR );
 
 		if ( ! blocks.length ) {
 			return;
@@ -121,7 +127,9 @@
 		block.dataset.telexInit = '1';
 
 		/** @type {HTMLElement|null} */
-		var wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 
 		if ( ! wrapper ) {
 			return;
@@ -132,7 +140,7 @@
 		 *
 		 * @type {{ zoomed: boolean, activeId: string|null }}
 		 */
-		var state = {
+		const state = {
 			zoomed: false,
 			activeId: null,
 		};
@@ -189,7 +197,9 @@
 	function bindBlockClickHandler( block, state ) {
 		block.addEventListener( 'click', function ( e ) {
 			// Inline "Full Season" zoom-out button.
-			if ( e.target.closest( '.telex-season-timeline__zoom-out-inline' ) ) {
+			if (
+				e.target.closest( '.telex-season-timeline__zoom-out-inline' )
+			) {
 				e.preventDefault();
 				e.stopPropagation();
 				zoomOut( block, state );
@@ -205,23 +215,29 @@
 			}
 
 			// Event dot links — allow natural navigation.
-			if ( e.target.closest( '.telex-season-timeline__event-dot-link' ) ) {
+			if (
+				e.target.closest( '.telex-season-timeline__event-dot-link' )
+			) {
 				e.stopPropagation();
 				return;
 			}
 
 			// Production title link inside the expanded panel.
-			if ( e.target.closest( '.telex-season-timeline__expanded-title a' ) ) {
+			if (
+				e.target.closest( '.telex-season-timeline__expanded-title a' )
+			) {
 				e.stopPropagation();
 				return;
 			}
 
 			// Production label trigger button.
-			var trigger = e.target.closest( '.telex-season-timeline__production-trigger' );
+			const trigger = e.target.closest(
+				'.telex-season-timeline__production-trigger'
+			);
 			if ( trigger ) {
 				e.preventDefault();
 				e.stopPropagation();
-				var trigProdId = trigger.getAttribute( 'data-production-id' );
+				const trigProdId = trigger.getAttribute( 'data-production-id' );
 
 				if ( state.zoomed && state.activeId === trigProdId ) {
 					return;
@@ -232,11 +248,11 @@
 			}
 
 			// Production bar click.
-			var bar = e.target.closest( '.telex-season-timeline__bar' );
+			const bar = e.target.closest( '.telex-season-timeline__bar' );
 			if ( bar ) {
 				e.preventDefault();
 				e.stopPropagation();
-				var barProdId = bar.getAttribute( 'data-production-id' );
+				const barProdId = bar.getAttribute( 'data-production-id' );
 
 				if ( state.zoomed && state.activeId === barProdId ) {
 					return;
@@ -248,7 +264,11 @@
 
 			// Click inside block but outside interactive elements — close.
 			if ( state.zoomed ) {
-				if ( ! e.target.closest( '.telex-season-timeline__expanded-panel' ) ) {
+				if (
+					! e.target.closest(
+						'.telex-season-timeline__expanded-panel'
+					)
+				) {
 					zoomOut( block, state );
 				}
 			}
@@ -273,10 +293,10 @@
 			}
 
 			if ( e.key === 'Enter' || e.key === ' ' ) {
-				var bar = e.target.closest( '.telex-season-timeline__bar' );
+				const bar = e.target.closest( '.telex-season-timeline__bar' );
 				if ( bar ) {
 					e.preventDefault();
-					var barProdId = bar.getAttribute( 'data-production-id' );
+					const barProdId = bar.getAttribute( 'data-production-id' );
 
 					if ( state.zoomed && state.activeId === barProdId ) {
 						return;
@@ -307,7 +327,7 @@
 				if ( state.zoomed ) {
 					return;
 				}
-				var bar = e.target.closest( '.telex-season-timeline__bar' );
+				const bar = e.target.closest( '.telex-season-timeline__bar' );
 				if ( bar ) {
 					showTooltip( bar );
 				}
@@ -318,7 +338,7 @@
 		block.addEventListener(
 			'mouseleave',
 			function ( e ) {
-				var bar = e.target.closest( '.telex-season-timeline__bar' );
+				const bar = e.target.closest( '.telex-season-timeline__bar' );
 				if ( bar ) {
 					hideTooltip( bar );
 				}
@@ -330,7 +350,7 @@
 			if ( state.zoomed ) {
 				return;
 			}
-			var bar = e.target.closest( '.telex-season-timeline__bar' );
+			const bar = e.target.closest( '.telex-season-timeline__bar' );
 			if ( bar ) {
 				showTooltip( bar );
 				scrollBarIntoView( bar, block );
@@ -338,7 +358,7 @@
 		} );
 
 		block.addEventListener( 'focusout', function ( e ) {
-			var bar = e.target.closest( '.telex-season-timeline__bar' );
+			const bar = e.target.closest( '.telex-season-timeline__bar' );
 			if ( bar ) {
 				hideTooltip( bar );
 			}
@@ -359,20 +379,20 @@
 	 */
 	function bindDragToScroll( wrapper ) {
 		/** @type {boolean} Whether a drag is in progress. */
-		var isDown = false;
+		let isDown = false;
 
 		/** @type {number} Starting X position of the drag. */
-		var startX = 0;
+		let startX = 0;
 
 		/** @type {number} Starting scroll position. */
-		var scrollLeft = 0;
+		let scrollLeft = 0;
 
 		/**
 		 * Drag speed multiplier.
 		 *
 		 * @type {number}
 		 */
-		var DRAG_SPEED = 1.5;
+		const DRAG_SPEED = 1.5;
 
 		wrapper.addEventListener( 'mousedown', function ( e ) {
 			// Exclude interactive children.
@@ -405,8 +425,8 @@
 				return;
 			}
 			e.preventDefault();
-			var x = e.pageX - wrapper.offsetLeft;
-			var walk = ( x - startX ) * DRAG_SPEED;
+			const x = e.pageX - wrapper.offsetLeft;
+			const walk = ( x - startX ) * DRAG_SPEED;
 			wrapper.scrollLeft = scrollLeft - walk;
 		} );
 	}
@@ -426,7 +446,7 @@
 	 * @return {void}
 	 */
 	function zoomInByProductionId( block, prodId, state ) {
-		var bar = block.querySelector(
+		const bar = block.querySelector(
 			'.telex-season-timeline__bar[data-production-id="' + prodId + '"]'
 		);
 
@@ -456,20 +476,22 @@
 	 * @return {void}
 	 */
 	function zoomIn( block, bar, state ) {
-		var wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
-		var rows = block.querySelectorAll( '.telex-season-timeline__row' );
-		var prodId = bar.getAttribute( 'data-production-id' );
-		var barColor = bar.getAttribute( 'data-color' );
-		var barStart = bar.getAttribute( 'data-start' );
-		var barEnd = bar.getAttribute( 'data-end' );
-		var barTitle = bar.getAttribute( 'data-title' ) || '';
-		var barExcerpt = bar.getAttribute( 'data-excerpt' ) || '';
-		var barThumbnail = bar.getAttribute( 'data-thumbnail' ) || '';
-		var barUrl = bar.getAttribute( 'data-url' ) || '';
-		var eventsJson = bar.getAttribute( 'data-events' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
+		const rows = block.querySelectorAll( '.telex-season-timeline__row' );
+		const prodId = bar.getAttribute( 'data-production-id' );
+		const barColor = bar.getAttribute( 'data-color' );
+		const barStart = bar.getAttribute( 'data-start' );
+		const barEnd = bar.getAttribute( 'data-end' );
+		const barTitle = bar.getAttribute( 'data-title' ) || '';
+		const barExcerpt = bar.getAttribute( 'data-excerpt' ) || '';
+		const barThumbnail = bar.getAttribute( 'data-thumbnail' ) || '';
+		const barUrl = bar.getAttribute( 'data-url' ) || '';
+		const eventsJson = bar.getAttribute( 'data-events' );
 
 		/** @type {Array} Parsed event data for the expanded panel dots. */
-		var events = parseEventsJson( eventsJson );
+		const events = parseEventsJson( eventsJson );
 
 		cleanupZoom( block, true );
 
@@ -482,7 +504,7 @@
 		applyBarStates( block, prodId );
 		hideTimelineElements( block );
 
-		var activeRow = block.querySelector(
+		const activeRow = block.querySelector(
 			'.telex-season-timeline__row[data-production-id="' + prodId + '"]'
 		);
 
@@ -490,14 +512,14 @@
 			return;
 		}
 
-		var barTrack = activeRow.querySelector(
+		const barTrack = activeRow.querySelector(
 			'.telex-season-timeline__bar-track'
 		);
 
 		// Compute the panel's transform-origin from the bar's position.
-		var origin = computePanelOrigin( bar, activeRow, block );
+		const origin = computePanelOrigin( bar, activeRow, block );
 
-		var panel = buildExpandedPanel(
+		const panel = buildExpandedPanel(
 			barColor,
 			barTitle,
 			barExcerpt,
@@ -547,8 +569,8 @@
 	 */
 	function applyRowStates( rows, prodId ) {
 		rows.forEach( function ( row ) {
-			var rowProdId = row.getAttribute( 'data-production-id' );
-			var labelEl = row.querySelector(
+			const rowProdId = row.getAttribute( 'data-production-id' );
+			const labelEl = row.querySelector(
 				'.telex-season-timeline__production-label'
 			);
 
@@ -557,11 +579,15 @@
 				row.classList.remove( 'is-dimmed' );
 
 				if ( labelEl ) {
-					labelEl.setAttribute( 'data-original-html', labelEl.innerHTML );
+					labelEl.setAttribute(
+						'data-original-html',
+						labelEl.innerHTML
+					);
 					labelEl.innerHTML = '';
 
-					var inlineZoomBtn = document.createElement( 'button' );
-					inlineZoomBtn.className = 'telex-season-timeline__zoom-out-inline';
+					const inlineZoomBtn = document.createElement( 'button' );
+					inlineZoomBtn.className =
+						'telex-season-timeline__zoom-out-inline';
 					inlineZoomBtn.type = 'button';
 					inlineZoomBtn.innerHTML =
 						'<span aria-hidden="true">&larr;</span> Full Season';
@@ -588,7 +614,7 @@
 	 * @return {void}
 	 */
 	function applyBarStates( block, prodId ) {
-		var allBars = block.querySelectorAll( '.telex-season-timeline__bar' );
+		const allBars = block.querySelectorAll( '.telex-season-timeline__bar' );
 
 		allBars.forEach( function ( b ) {
 			if ( b.getAttribute( 'data-production-id' ) === prodId ) {
@@ -609,22 +635,26 @@
 	 * @return {void}
 	 */
 	function hideTimelineElements( block ) {
-		var axis = block.querySelector( '.telex-season-timeline__axis' );
+		const axis = block.querySelector( '.telex-season-timeline__axis' );
 		if ( axis ) {
 			axis.classList.add( 'is-hidden' );
 		}
 
-		var todayLine = block.querySelector( '.telex-season-timeline__today-line' );
+		const todayLine = block.querySelector(
+			'.telex-season-timeline__today-line'
+		);
 		if ( todayLine ) {
 			todayLine.classList.add( 'is-hidden' );
 		}
 
-		var legend = block.querySelector( '.telex-season-timeline__legend' );
+		const legend = block.querySelector( '.telex-season-timeline__legend' );
 		if ( legend ) {
 			legend.classList.add( 'is-hidden' );
 		}
 
-		var topZoomBtn = block.querySelector( '.telex-season-timeline__zoom-out' );
+		const topZoomBtn = block.querySelector(
+			'.telex-season-timeline__zoom-out'
+		);
 		if ( topZoomBtn ) {
 			topZoomBtn.style.display = 'none';
 		}
@@ -645,15 +675,15 @@
 	 * @return {{ x: number, y: number }} Percentage-based origin coordinates.
 	 */
 	function computePanelOrigin( bar, activeRow, block ) {
-		var labelOffset = getLabelOffset( block );
+		const labelOffset = getLabelOffset( block );
 
-		var barRect = bar.getBoundingClientRect();
-		var rowRect = activeRow.getBoundingClientRect();
+		const barRect = bar.getBoundingClientRect();
+		const rowRect = activeRow.getBoundingClientRect();
 
-		var panelAreaWidth = rowRect.width - labelOffset;
-		var barRelLeft = barRect.left - rowRect.left - labelOffset;
+		const panelAreaWidth = rowRect.width - labelOffset;
+		const barRelLeft = barRect.left - rowRect.left - labelOffset;
 
-		var originX =
+		let originX =
 			panelAreaWidth > 0
 				? ( ( barRelLeft + barRect.width / 2 ) / panelAreaWidth ) * 100
 				: 50;
@@ -695,14 +725,16 @@
 	 *
 	 * @param {HTMLElement} block      - The block wrapper element.
 	 * @param {boolean}     keepZoomed - When true, retains the "is-zoomed"
-	 *                                   class on the wrapper (used during
-	 *                                   transition between zoom targets).
+	 *                                 class on the wrapper (used during
+	 *                                 transition between zoom targets).
 	 * @return {void}
 	 */
 	function cleanupZoom( block, keepZoomed ) {
-		var wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
-		var rows = block.querySelectorAll( '.telex-season-timeline__row' );
-		var allBars = block.querySelectorAll( '.telex-season-timeline__bar' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
+		const rows = block.querySelectorAll( '.telex-season-timeline__row' );
+		const allBars = block.querySelectorAll( '.telex-season-timeline__bar' );
 
 		if ( wrapper && ! keepZoomed ) {
 			wrapper.classList.remove( 'is-zoomed' );
@@ -712,19 +744,20 @@
 			row.classList.remove( 'is-active', 'is-dimmed' );
 
 			// Restore original label content.
-			var labelEl = row.querySelector(
+			const labelEl = row.querySelector(
 				'.telex-season-timeline__production-label'
 			);
 			if (
 				labelEl &&
 				labelEl.getAttribute( 'data-original-html' ) !== null
 			) {
-				labelEl.innerHTML = labelEl.getAttribute( 'data-original-html' );
+				labelEl.innerHTML =
+					labelEl.getAttribute( 'data-original-html' );
 				labelEl.removeAttribute( 'data-original-html' );
 			}
 
 			// Remove expanded panels.
-			var panels = row.querySelectorAll(
+			const panels = row.querySelectorAll(
 				'.telex-season-timeline__expanded-panel'
 			);
 			panels.forEach( function ( p ) {
@@ -732,7 +765,7 @@
 			} );
 
 			// Restore bar track visibility.
-			var barTrack = row.querySelector(
+			const barTrack = row.querySelector(
 				'.telex-season-timeline__bar-track'
 			);
 			if ( barTrack ) {
@@ -757,22 +790,26 @@
 	 * @return {void}
 	 */
 	function restoreTimelineElements( block ) {
-		var axis = block.querySelector( '.telex-season-timeline__axis' );
+		const axis = block.querySelector( '.telex-season-timeline__axis' );
 		if ( axis ) {
 			axis.classList.remove( 'is-hidden' );
 		}
 
-		var todayLine = block.querySelector( '.telex-season-timeline__today-line' );
+		const todayLine = block.querySelector(
+			'.telex-season-timeline__today-line'
+		);
 		if ( todayLine ) {
 			todayLine.classList.remove( 'is-hidden' );
 		}
 
-		var legend = block.querySelector( '.telex-season-timeline__legend' );
+		const legend = block.querySelector( '.telex-season-timeline__legend' );
 		if ( legend ) {
 			legend.classList.remove( 'is-hidden' );
 		}
 
-		var topZoomBtn = block.querySelector( '.telex-season-timeline__zoom-out' );
+		const topZoomBtn = block.querySelector(
+			'.telex-season-timeline__zoom-out'
+		);
 		if ( topZoomBtn ) {
 			topZoomBtn.style.display = 'none';
 		}
@@ -788,7 +825,7 @@
 	 * @since 0.1.0
 	 * @type {number}
 	 */
-	var MS_PER_DAY = 86400000;
+	const MS_PER_DAY = 86400000;
 
 	/**
 	 * Builds the expanded panel DOM element for a zoomed-in production.
@@ -821,7 +858,7 @@
 		endStr,
 		url
 	) {
-		var panel = document.createElement( 'div' );
+		const panel = document.createElement( 'div' );
 		panel.className = 'telex-season-timeline__expanded-panel';
 		panel.style.setProperty( '--panel-color', color );
 
@@ -830,7 +867,7 @@
 		);
 
 		if ( events && events.length && startStr && endStr ) {
-			var timelineElements = buildExpandedTimeline(
+			const timelineElements = buildExpandedTimeline(
 				events,
 				startStr,
 				endStr,
@@ -858,14 +895,14 @@
 	 * @return {HTMLElement} The header element.
 	 */
 	function buildExpandedHeader( thumbnail, title, excerpt, url ) {
-		var header = document.createElement( 'div' );
+		const header = document.createElement( 'div' );
 		header.className = 'telex-season-timeline__expanded-header';
 
 		if ( thumbnail ) {
-			var thumbWrap = document.createElement( 'div' );
+			const thumbWrap = document.createElement( 'div' );
 			thumbWrap.className = 'telex-season-timeline__expanded-thumb';
 
-			var img = document.createElement( 'img' );
+			const img = document.createElement( 'img' );
 			img.src = thumbnail;
 			img.alt = title;
 			img.loading = 'lazy';
@@ -874,14 +911,14 @@
 			header.appendChild( thumbWrap );
 		}
 
-		var textWrap = document.createElement( 'div' );
+		const textWrap = document.createElement( 'div' );
 		textWrap.className = 'telex-season-timeline__expanded-text';
 
-		var titleEl = document.createElement( 'h4' );
+		const titleEl = document.createElement( 'h4' );
 		titleEl.className = 'telex-season-timeline__expanded-title';
 
 		if ( url ) {
-			var titleLink = document.createElement( 'a' );
+			const titleLink = document.createElement( 'a' );
 			titleLink.href = url;
 			titleLink.textContent = title;
 			titleEl.appendChild( titleLink );
@@ -892,7 +929,7 @@
 		textWrap.appendChild( titleEl );
 
 		if ( excerpt ) {
-			var excerptEl = document.createElement( 'p' );
+			const excerptEl = document.createElement( 'p' );
 			excerptEl.className = 'telex-season-timeline__expanded-excerpt';
 			excerptEl.textContent = excerpt;
 			textWrap.appendChild( excerptEl );
@@ -917,25 +954,25 @@
 	 * @return {{ bar: HTMLElement, dots: HTMLElement }} The timeline bar and dots container.
 	 */
 	function buildExpandedTimeline( events, startStr, endStr, color ) {
-		var startTs = new Date( startStr + 'T00:00:00' ).getTime();
-		var endTs = new Date( endStr + 'T23:59:59' ).getTime();
-		var rangeMs = endTs - startTs;
+		const startTs = new Date( startStr + 'T00:00:00' ).getTime();
+		const endTs = new Date( endStr + 'T23:59:59' ).getTime();
+		let rangeMs = endTs - startTs;
 
 		if ( rangeMs <= 0 ) {
 			rangeMs = MS_PER_DAY;
 		}
 
 		// Thin timeline bar.
-		var timelineBar = document.createElement( 'div' );
+		const timelineBar = document.createElement( 'div' );
 		timelineBar.className = 'telex-season-timeline__expanded-timeline';
 
-		var barFill = document.createElement( 'div' );
+		const barFill = document.createElement( 'div' );
 		barFill.className = 'telex-season-timeline__expanded-bar-fill';
 		barFill.style.backgroundColor = color;
 		timelineBar.appendChild( barFill );
 
 		// Event dots container.
-		var dotsContainer = document.createElement( 'div' );
+		const dotsContainer = document.createElement( 'div' );
 		dotsContainer.className = 'telex-season-timeline__expanded-dots';
 
 		events.forEach( function ( evt, idx ) {
@@ -943,7 +980,13 @@
 				return;
 			}
 
-			var dotGroup = buildEventDotGroup( evt, idx, startTs, rangeMs, color );
+			const dotGroup = buildEventDotGroup(
+				evt,
+				idx,
+				startTs,
+				rangeMs,
+				color
+			);
 
 			if ( dotGroup ) {
 				dotsContainer.appendChild( dotGroup );
@@ -969,37 +1012,37 @@
 	 * @return {HTMLElement|null} The dot group span, or null if positioning fails.
 	 */
 	function buildEventDotGroup( evt, idx, startTs, rangeMs, color ) {
-		var evtTs = new Date( evt.start.replace( ' ', 'T' ) ).getTime();
-		var pct = ( ( evtTs - startTs ) / rangeMs ) * 100;
+		const evtTs = new Date( evt.start.replace( ' ', 'T' ) ).getTime();
+		let pct = ( ( evtTs - startTs ) / rangeMs ) * 100;
 
 		pct = Math.max( 0, Math.min( 100, pct ) );
 
-		var dotGroup = document.createElement( 'span' );
+		const dotGroup = document.createElement( 'span' );
 		dotGroup.className = 'telex-season-timeline__expanded-dot-group';
 		dotGroup.style.left = pct + '%';
 		dotGroup.style.animationDelay = idx * 0.05 + 's';
 
-		var labels = resolveEventLabels( evt );
+		const labels = resolveEventLabels( evt );
 
 		// Wrap the entire group in a single <a> link.
-		var dotLink = document.createElement( 'a' );
+		const dotLink = document.createElement( 'a' );
 		dotLink.className = 'telex-season-timeline__event-dot-link';
 		dotLink.href = evt.url || '#';
 		dotLink.style.color = color;
 		dotLink.setAttribute( 'aria-label', labels.full );
 		dotLink.setAttribute( 'title', labels.full );
 
-		var dot = document.createElement( 'span' );
+		const dot = document.createElement( 'span' );
 		dot.className = 'telex-season-timeline__event-dot';
 
-		var labelEl = document.createElement( 'span' );
+		const labelEl = document.createElement( 'span' );
 		labelEl.className = 'telex-season-timeline__event-label';
 
-		var dateLabelEl = document.createElement( 'span' );
+		const dateLabelEl = document.createElement( 'span' );
 		dateLabelEl.className = 'telex-season-timeline__event-label-date';
 		dateLabelEl.textContent = labels.date;
 
-		var timeLabelEl = document.createElement( 'span' );
+		const timeLabelEl = document.createElement( 'span' );
 		timeLabelEl.className = 'telex-season-timeline__event-label-time';
 		timeLabelEl.textContent = labels.time;
 
@@ -1024,16 +1067,16 @@
 	 * @since 0.1.0
 	 *
 	 * @param {Object} evt - Event data object with optional formatted_date,
-	 *                        formatted_time, formatted_full keys.
+	 *                     formatted_time, formatted_full keys.
 	 * @return {{ date: string, time: string, full: string }} Resolved labels.
 	 */
 	function resolveEventLabels( evt ) {
-		var dateLabel = evt.formatted_date || '';
-		var timeLabel = evt.formatted_time || '';
-		var fullLabel = evt.formatted_full || '';
+		let dateLabel = evt.formatted_date || '';
+		let timeLabel = evt.formatted_time || '';
+		let fullLabel = evt.formatted_full || '';
 
 		if ( ! dateLabel ) {
-			var dateObj = new Date( evt.start.replace( ' ', 'T' ) );
+			const dateObj = new Date( evt.start.replace( ' ', 'T' ) );
 			dateLabel = dateObj.toLocaleDateString( undefined, {
 				month: 'short',
 				day: 'numeric',
@@ -1065,7 +1108,7 @@
 	 * @return {void}
 	 */
 	function showTooltip( bar ) {
-		var tooltip = bar.querySelector( '.telex-season-timeline__tooltip' );
+		const tooltip = bar.querySelector( '.telex-season-timeline__tooltip' );
 		if ( tooltip ) {
 			tooltip.style.opacity = '1';
 			tooltip.style.visibility = 'visible';
@@ -1081,7 +1124,7 @@
 	 * @return {void}
 	 */
 	function hideTooltip( bar ) {
-		var tooltip = bar.querySelector( '.telex-season-timeline__tooltip' );
+		const tooltip = bar.querySelector( '.telex-season-timeline__tooltip' );
 		if ( tooltip ) {
 			tooltip.style.opacity = '0';
 			tooltip.style.visibility = 'hidden';
@@ -1102,7 +1145,9 @@
 	 * @return {void}
 	 */
 	function scrollBarIntoView( bar, block ) {
-		var wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 
 		if ( ! wrapper ) {
 			return;
@@ -1114,15 +1159,17 @@
 		 *
 		 * @type {number}
 		 */
-		var SCROLL_PADDING = 20;
+		const SCROLL_PADDING = 20;
 
-		var barRect = bar.getBoundingClientRect();
-		var wrapperRect = wrapper.getBoundingClientRect();
+		const barRect = bar.getBoundingClientRect();
+		const wrapperRect = wrapper.getBoundingClientRect();
 
 		if ( barRect.left < wrapperRect.left ) {
-			wrapper.scrollLeft -= wrapperRect.left - barRect.left + SCROLL_PADDING;
+			wrapper.scrollLeft -=
+				wrapperRect.left - barRect.left + SCROLL_PADDING;
 		} else if ( barRect.right > wrapperRect.right ) {
-			wrapper.scrollLeft += barRect.right - wrapperRect.right + SCROLL_PADDING;
+			wrapper.scrollLeft +=
+				barRect.right - wrapperRect.right + SCROLL_PADDING;
 		}
 	}
 

@@ -3,7 +3,7 @@
  *
  * Verifies the color legend renders swatches and labels correctly.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -41,9 +41,7 @@ describe( 'TimelineLegend', () => {
 	} );
 
 	it( 'should have the legend class', () => {
-		const { container } = render(
-			<TimelineLegend colorLabels={ {} } />
-		);
+		const { container } = render( <TimelineLegend colorLabels={ {} } /> );
 
 		expect(
 			container.querySelector( '.telex-season-timeline__legend' )
@@ -51,9 +49,7 @@ describe( 'TimelineLegend', () => {
 	} );
 
 	it( 'should handle empty color map', () => {
-		const { container } = render(
-			<TimelineLegend colorLabels={ {} } />
-		);
+		const { container } = render( <TimelineLegend colorLabels={ {} } /> );
 
 		const items = container.querySelectorAll(
 			'.telex-season-timeline__legend-item'

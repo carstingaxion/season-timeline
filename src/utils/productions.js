@@ -4,7 +4,7 @@
  * Provides filtering, sorting, and timeline range computation for
  * production data arrays returned by the REST API.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

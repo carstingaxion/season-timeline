@@ -30,7 +30,7 @@ if ( ! class_exists( 'Telex_Season_Timeline_Renderer' ) ) {
 	 * @since   0.1.0
 	 * @package TelexSeasonTimeline
 	 */
-	final class Telex_Season_Timeline_Renderer {
+	class Telex_Season_Timeline_Renderer {
 
 		/**
 		 * The single instance of this class.
@@ -145,14 +145,14 @@ if ( ! class_exists( 'Telex_Season_Timeline_Renderer' ) ) {
 				);
 			}
 
-			$timeline = $this->compute_timeline_range( $valid, $upcoming_only, $today_ts );
-			$color_map = $this->build_color_map( $valid, $color_by );
+			$timeline      = $this->compute_timeline_range( $valid, $upcoming_only, $today_ts );
+			$color_map     = $this->build_color_map( $valid, $color_by );
 			$month_markers = $this->build_month_markers(
 				$timeline['start'],
 				$timeline['end'],
 				$timeline['total_days']
 			);
-			$today_left = $this->compute_today_position(
+			$today_left    = $this->compute_today_position(
 				$today_ts,
 				$timeline['start'],
 				$timeline['end'],
@@ -434,7 +434,7 @@ if ( ! class_exists( 'Telex_Season_Timeline_Renderer' ) ) {
 				},
 				$valid
 			);
-			$all_ends = array_map(
+			$all_ends   = array_map(
 				static function ( array $p ): int {
 					return (int) strtotime( $p['end_date'] );
 				},
@@ -595,32 +595,32 @@ if ( ! class_exists( 'Telex_Season_Timeline_Renderer' ) ) {
 			<span aria-hidden="true">&larr;</span> <?php esc_html_e( 'Full Season', 'telex-season-timeline' ); ?>
 		</button>
 		<div class="telex-season-timeline__axis" aria-hidden="true">
-			<?php foreach ( $month_markers as $marker ) : ?>
+			<?php foreach ( $month_markers as $marker ) { ?>
 				<span class="telex-season-timeline__month-label" style="left:<?php echo esc_attr( $marker['left'] ); ?>%"><?php echo esc_html( $marker['label'] ); ?></span>
-			<?php endforeach; ?>
-			<?php if ( null !== $today_left ) : ?>
+			<?php } ?>
+			<?php if ( null !== $today_left ) { ?>
 				<span class="telex-season-timeline__today-marker" style="left:<?php echo esc_attr( $today_left ); ?>%">
 					<span class="telex-season-timeline__today-label"><?php esc_html_e( 'Today', 'telex-season-timeline' ); ?></span>
 				</span>
-			<?php endif; ?>
+			<?php } ?>
 		</div>
-		<?php if ( null !== $today_left ) : ?>
+			<?php if ( null !== $today_left ) { ?>
 			<div class="telex-season-timeline__today-line" style="left:calc(var(--telex-label-offset, 172px) + (100% - var(--telex-label-offset, 172px)) * <?php echo esc_attr( $today_left / 100 ); ?>);top:0;bottom:0;position:absolute;" aria-hidden="true"></div>
-		<?php endif; ?>
+		<?php } ?>
 		<div class="telex-season-timeline__tracks" role="list">
 			<?php
-			foreach ( $valid as $p ) :
+			foreach ( $valid as $p ) {
 				echo $this->render_production_row( $p, $timeline_start, $total_days, $color_by, $color_map, $date_formats ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			endforeach;
+			}
 			?>
 		</div>
 		<div class="telex-season-timeline__legend" aria-label="<?php esc_attr_e( 'Timeline legend', 'telex-season-timeline' ); ?>">
-			<?php foreach ( $color_map as $legend_label => $legend_color ) : ?>
+			<?php foreach ( $color_map as $legend_label => $legend_color ) { ?>
 				<span class="telex-season-timeline__legend-item">
 					<span class="telex-season-timeline__legend-swatch" style="background-color:<?php echo esc_attr( $legend_color ); ?>"></span>
 					<?php echo esc_html( $legend_label ); ?>
 				</span>
-			<?php endforeach; ?>
+			<?php } ?>
 		</div>
 	</div>
 </div>
@@ -651,15 +651,15 @@ if ( ! class_exists( 'Telex_Season_Timeline_Renderer' ) ) {
 			array $color_map,
 			array $date_formats
 		): string {
-			$start_ts  = (int) strtotime( $p['start_date'] );
-			$end_ts    = (int) strtotime( $p['end_date'] );
-			$offset_d  = (int) round( ( $start_ts - $timeline_start ) / 86400 );
-			$duration  = max( 1, (int) round( ( $end_ts - $start_ts ) / 86400 ) );
-			$left      = ( $offset_d / $total_days ) * 100;
-			$width     = max( 1, ( $duration / $total_days ) * 100 );
-			$label     = isset( $p['color_label'] ) ? $p['color_label'] : '';
-			$key       = ! empty( $label ) ? $label : __( 'Unknown', 'telex-season-timeline' );
-			$color     = $color_map[ $key ];
+			$start_ts = (int) strtotime( $p['start_date'] );
+			$end_ts   = (int) strtotime( $p['end_date'] );
+			$offset_d = (int) round( ( $start_ts - $timeline_start ) / 86400 );
+			$duration = max( 1, (int) round( ( $end_ts - $start_ts ) / 86400 ) );
+			$left     = ( $offset_d / $total_days ) * 100;
+			$width    = max( 1, ( $duration / $total_days ) * 100 );
+			$label    = isset( $p['color_label'] ) ? $p['color_label'] : '';
+			$key      = ! empty( $label ) ? $label : __( 'Unknown', 'telex-season-timeline' );
+			$color    = $color_map[ $key ];
 
 			$start_fmt = date_i18n( $date_formats['tooltip_date'], $start_ts );
 			$end_fmt   = date_i18n( $date_formats['tooltip_date'], $end_ts );

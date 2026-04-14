@@ -4,7 +4,7 @@
  * Registers the Season at a Glance Timeline Gutenberg block using
  * metadata from block.json and the Edit component for the editor UI.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

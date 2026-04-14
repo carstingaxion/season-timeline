@@ -19,6 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+define( 'SEASON_TIMELINE_VERSION', '0.1.0' );
+define( 'SEASON_TIMELINE_CORE_PATH', __DIR__ );
+
 /**
  * Load the demo data generator if the file exists.
  *
@@ -27,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 0.1.0
  */
 // if ( file_exists( __DIR__ . '/demo-data.php' ) ) {
-// 	require_once __DIR__ . '/demo-data.php';
+// require_once __DIR__ . '/demo-data.php';
 // }
 
 require_once __DIR__ . '/includes/classes/class-color.php';
@@ -37,7 +40,8 @@ require_once __DIR__ . '/includes/classes/class-rest-api.php';
 require_once __DIR__ . '/includes/classes/class-block.php';
 
 
-/* =========================================================================
+/*
+=========================================================================
  * 6. ORCHESTRATOR — Main Plugin Class
  * ====================================================================== */
 
@@ -53,7 +57,7 @@ if ( ! class_exists( 'Telex_Season_Timeline' ) ) {
 	 * @since   0.1.0
 	 * @package TelexSeasonTimeline
 	 */
-	final class Telex_Season_Timeline {
+	class Telex_Season_Timeline {
 
 		/**
 		 * The single instance of this class.
@@ -168,7 +172,8 @@ if ( ! class_exists( 'Telex_Season_Timeline' ) ) {
 			throw new \RuntimeException( 'Cannot unserialize a singleton.' );
 		}
 
-		/* =================================================================
+		/*
+		=================================================================
 		 * Delegating accessor methods (backward compatibility)
 		 * ============================================================== */
 
@@ -250,7 +255,8 @@ if ( ! class_exists( 'Telex_Season_Timeline' ) ) {
 			return $response->get_data();
 		}
 
-		/* =================================================================
+		/*
+		=================================================================
 		 * Sub-system accessors
 		 * ============================================================== */
 
@@ -319,7 +325,8 @@ if ( ! class_exists( 'Telex_Season_Timeline' ) ) {
 	Telex_Season_Timeline::get_instance();
 }
 
-/* =========================================================================
+/*
+=========================================================================
  * 7. GLOBAL ACCESSOR FUNCTIONS — Backward Compatibility
  * ====================================================================== */
 

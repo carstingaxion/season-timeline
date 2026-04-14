@@ -4,7 +4,7 @@
  * Renders the horizontal month axis with tick labels and an optional
  * "Today" marker when today falls within the timeline range.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

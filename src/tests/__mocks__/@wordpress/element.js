@@ -4,7 +4,7 @@
  * Re-exports React hooks and utilities from the React package
  * available in the test environment.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 const React = require( 'react' );

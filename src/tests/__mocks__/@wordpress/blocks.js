@@ -3,7 +3,7 @@
  *
  * Provides a no-op registerBlockType for the index.js entry point.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

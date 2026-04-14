@@ -3,7 +3,7 @@
  *
  * Returns the input string unchanged for all translation functions.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -37,7 +37,7 @@ const _n = ( single, plural, number ) => ( number === 1 ? single : plural );
  * Mock sprintf — very basic implementation.
  *
  * @param {string} format - The format string.
- * @param  {...any} args  - Arguments.
+ * @param {...any} args   - Arguments.
  * @return {string} The formatted string.
  */
 const sprintf = ( format, ...args ) => {

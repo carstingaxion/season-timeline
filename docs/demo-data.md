@@ -2,8 +2,6 @@
 
 The `demo-data.php` file provides a self-contained testing environment for the Season at a Glance Timeline block. It registers stub post types and taxonomies that would normally be provided by external plugins, then creates sample theater data.
 
-> **Important:** Remove `demo-data.php` from production deployments. It is loaded automatically when present in the plugin root directory.
-
 ## What It Registers
 
 ### Post Types (if not already registered)

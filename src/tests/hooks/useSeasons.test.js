@@ -3,7 +3,7 @@
  *
  * Verifies the custom hook that fetches season taxonomy terms.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

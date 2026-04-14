@@ -3,7 +3,7 @@
  *
  * Verifies the rendering of a single production row with label and bar.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -85,7 +85,9 @@ describe( 'TimelineRow', () => {
 	it( 'should have the bar-text element inside the bar', () => {
 		const { container } = render( <TimelineRow { ...defaultProps } /> );
 
-		const barText = container.querySelector( '.telex-season-timeline__bar-text' );
+		const barText = container.querySelector(
+			'.telex-season-timeline__bar-text'
+		);
 		expect( barText ).toBeInTheDocument();
 		expect( barText.textContent ).toBe( 'West Side Story' );
 	} );

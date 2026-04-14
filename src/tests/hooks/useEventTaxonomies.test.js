@@ -4,7 +4,7 @@
  * Verifies the custom hook that discovers public taxonomies
  * on the gatherpress_event post type.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -20,8 +20,12 @@ describe( 'useEventTaxonomies', () => {
 		);
 
 		expect( result.current.eventTaxonomies ).toHaveLength( 2 );
-		expect( result.current.eventTaxonomies[ 0 ].slug ).toBe( 'gatherpress_topic' );
-		expect( result.current.eventTaxonomies[ 1 ].slug ).toBe( '_gatherpress_venue' );
+		expect( result.current.eventTaxonomies[ 0 ].slug ).toBe(
+			'gatherpress_topic'
+		);
+		expect( result.current.eventTaxonomies[ 1 ].slug ).toBe(
+			'_gatherpress_venue'
+		);
 	} );
 
 	it( 'should show the dropdown when multiple taxonomies are available', () => {
@@ -55,7 +59,9 @@ describe( 'useEventTaxonomies', () => {
 
 		// Clear module cache to use the new mock.
 		jest.resetModules();
-		const { useEventTaxonomies: freshHook } = require( '../../hooks/useEventTaxonomies' );
+		const {
+			useEventTaxonomies: freshHook,
+		} = require( '../../hooks/useEventTaxonomies' );
 		const setAttributes = jest.fn();
 
 		const { result } = renderHook( () =>

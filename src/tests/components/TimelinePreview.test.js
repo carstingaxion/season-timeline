@@ -3,7 +3,7 @@
  *
  * Verifies the full timeline preview composition with axis, rows, and legend.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -136,10 +136,13 @@ describe( 'TimelinePreview', () => {
 			/>
 		);
 
-		const rows = container.querySelectorAll( '.telex-season-timeline__row' );
+		const rows = container.querySelectorAll(
+			'.telex-season-timeline__row'
+		);
 		const labels = Array.from( rows ).map(
 			( row ) =>
-				row.querySelector( '.telex-season-timeline__production-label' ).textContent
+				row.querySelector( '.telex-season-timeline__production-label' )
+					.textContent
 		);
 
 		expect( labels[ 0 ] ).toBe( 'Hamlet' );

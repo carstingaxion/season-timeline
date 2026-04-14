@@ -4,7 +4,7 @@
  * Calls the custom REST endpoint when the season ID or color-by
  * taxonomy changes. Returns production data and loading state.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -34,7 +34,9 @@ export function useProductions( seasonId, colorBy ) {
 		}
 		setLoading( true );
 		apiFetch( {
-			path: `/telex-season-timeline/v1/productions/${ seasonId }?color_by=${ encodeURIComponent( colorBy ) }`,
+			path: `/telex-season-timeline/v1/productions/${ seasonId }?color_by=${ encodeURIComponent(
+				colorBy
+			) }`,
 		} )
 			.then( ( data ) => {
 				setProductions( data || [] );

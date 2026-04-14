@@ -5,7 +5,7 @@
  * with the `gatherpress_event` post type. Used to dynamically populate
  * the "Color By" dropdown with translated taxonomy labels.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -33,7 +33,9 @@ export function useEventTaxonomies( colorBy, setAttributes ) {
 	 * @type {Array<{ slug: string, name: string }>}
 	 */
 	const eventTaxonomies = useSelect( ( select ) => {
-		const allTaxonomies = select( 'core' ).getTaxonomies( { per_page: -1 } );
+		const allTaxonomies = select( 'core' ).getTaxonomies( {
+			per_page: -1,
+		} );
 		if ( ! allTaxonomies ) {
 			return [];
 		}
@@ -60,7 +62,10 @@ export function useEventTaxonomies( colorBy, setAttributes ) {
 	 * Auto-select the single available taxonomy when there's only one.
 	 */
 	useEffect( () => {
-		if ( eventTaxonomies.length === 1 && colorBy !== eventTaxonomies[ 0 ].slug ) {
+		if (
+			eventTaxonomies.length === 1 &&
+			colorBy !== eventTaxonomies[ 0 ].slug
+		) {
 			setAttributes( { colorBy: eventTaxonomies[ 0 ].slug } );
 		}
 	}, [ eventTaxonomies ] );
