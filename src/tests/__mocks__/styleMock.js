@@ -4,7 +4,7 @@
  * Returns an empty object for all SCSS/CSS imports so Jest
  * does not fail on stylesheet imports in component files.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 module.exports = {};

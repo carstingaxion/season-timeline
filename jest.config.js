@@ -4,7 +4,7 @@
  * Extends the default configuration from @wordpress/scripts and adds
  * custom setup, module name mapping, and coverage thresholds.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -14,9 +14,7 @@ module.exports = {
 	...defaultConfig,
 	setupFilesAfterFramework: [],
 	setupFiles: [ '<rootDir>/src/tests/setup.js' ],
-	testMatch: [
-		'<rootDir>/src/tests/**/*.test.js',
-	],
+	testMatch: [ '<rootDir>/src/tests/**/*.test.js' ],
 	moduleNameMapper: {
 		...( defaultConfig.moduleNameMapper || {} ),
 		'\\.(scss|css)$': '<rootDir>/src/tests/__mocks__/styleMock.js',

@@ -4,7 +4,7 @@
  * Verifies the Edit component renders correct states:
  * placeholder, loading, empty, and timeline preview.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -57,7 +57,9 @@ describe( 'Edit', () => {
 		render( <Edit { ...defaultProps } /> );
 
 		await waitFor( () => {
-			expect( screen.getByText( '2025–2026 Season' ) ).toBeInTheDocument();
+			expect(
+				screen.getByText( '2025–2026 Season' )
+			).toBeInTheDocument();
 		} );
 	} );
 
@@ -125,7 +127,9 @@ describe( 'Edit', () => {
 		render( <Edit { ...defaultProps } /> );
 
 		await waitFor( () => {
-			expect( screen.getByTestId( 'inspector-controls' ) ).toBeInTheDocument();
+			expect(
+				screen.getByTestId( 'inspector-controls' )
+			).toBeInTheDocument();
 		} );
 	} );
 } );

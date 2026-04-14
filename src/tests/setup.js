@@ -4,7 +4,7 @@
  * Configures global mocks for WordPress dependencies and browser APIs
  * that are not available in the jsdom test environment.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -32,9 +32,7 @@ class MockIntersectionObserver {
 
 	observe( element ) {
 		// Immediately trigger as intersecting for test purposes.
-		this.callback( [
-			{ target: element, isIntersecting: true },
-		] );
+		this.callback( [ { target: element, isIntersecting: true } ] );
 	}
 
 	unobserve() {}

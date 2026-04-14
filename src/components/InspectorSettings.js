@@ -5,26 +5,22 @@
  * selector, color-by dropdown, order-by selector, order toggle,
  * and upcoming-only toggle.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
 import { __ } from '@wordpress/i18n';
 import { InspectorControls } from '@wordpress/block-editor';
-import {
-	PanelBody,
-	SelectControl,
-	ToggleControl,
-} from '@wordpress/components';
+import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
 
 /**
  * Renders the block's inspector sidebar panel.
  *
  * @since 0.1.0
  *
- * @param {Object}   props                    - Component props.
- * @param {Object}   props.attributes         - Block attributes.
- * @param {Function} props.setAttributes      - Attribute setter function.
+ * @param {Object}   props                     - Component props.
+ * @param {Object}   props.attributes          - Block attributes.
+ * @param {Function} props.setAttributes       - Attribute setter function.
  * @param {Array}    props.seasonOptions       - Season dropdown options.
  * @param {Array}    props.eventTaxonomies     - Available event taxonomies.
  * @param {boolean}  props.showColorByDropdown - Whether to show the Color By dropdown.
@@ -47,17 +43,18 @@ export default function InspectorSettings( {
 	 * @since 0.1.0
 	 * @type {Array<{ label: string, value: string }>}
 	 */
-	const colorByOptions = eventTaxonomies.length > 0
-		? eventTaxonomies.map( ( tax ) => ( {
-				label: tax.name,
-				value: tax.slug,
-		  } ) )
-		: [
-				{
-					label: __( 'Loading…', 'telex-season-timeline' ),
-					value: colorBy,
-				},
-		  ];
+	const colorByOptions =
+		eventTaxonomies.length > 0
+			? eventTaxonomies.map( ( tax ) => ( {
+					label: tax.name,
+					value: tax.slug,
+			  } ) )
+			: [
+					{
+						label: __( 'Loading…', 'telex-season-timeline' ),
+						value: colorBy,
+					},
+			  ];
 
 	return (
 		<InspectorControls>
@@ -94,16 +91,11 @@ export default function InspectorSettings( {
 							value: 'upcoming',
 						},
 						{
-							label: __(
-								'Title',
-								'telex-season-timeline'
-							),
+							label: __( 'Title', 'telex-season-timeline' ),
 							value: 'title',
 						},
 					] }
-					onChange={ ( val ) =>
-						setAttributes( { orderBy: val } )
-					}
+					onChange={ ( val ) => setAttributes( { orderBy: val } ) }
 				/>
 				<ToggleControl
 					label={
@@ -130,10 +122,7 @@ export default function InspectorSettings( {
 					}
 				/>
 				<ToggleControl
-					label={ __(
-						'Upcoming only',
-						'telex-season-timeline'
-					) }
+					label={ __( 'Upcoming only', 'telex-season-timeline' ) }
 					help={
 						upcomingOnly
 							? __(

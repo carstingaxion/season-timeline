@@ -4,7 +4,7 @@
  * Fetches all available season terms from the WordPress REST API
  * on mount and exposes them along with loading state.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

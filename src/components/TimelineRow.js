@@ -4,7 +4,7 @@
  * Renders a single production row with a fixed-width label on the left
  * and a positioned color bar on the right within its track area.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -23,7 +23,12 @@ import { parseDate, daysBetween, formatDateLocalized } from '../utils/dates';
  * @param {Object} props.colorLabels   - Map of term label to hex color code.
  * @return {JSX.Element|null} The row element, or null if dates are invalid.
  */
-export default function TimelineRow( { production, timelineStart, totalDays, colorLabels } ) {
+export default function TimelineRow( {
+	production,
+	timelineStart,
+	totalDays,
+	colorLabels,
+} ) {
 	const p = production;
 	const start = parseDate( p.start_date );
 	const end = parseDate( p.end_date );
@@ -53,14 +58,10 @@ export default function TimelineRow( { production, timelineStart, totalDays, col
 			day: 'numeric',
 		} );
 	const perfText =
-		p.formatted_perf ||
-		`${ p.performance_count } performances`;
+		p.formatted_perf || `${ p.performance_count } performances`;
 
 	return (
-		<div
-			key={ p.id }
-			className="telex-season-timeline__row"
-		>
+		<div key={ p.id } className="telex-season-timeline__row">
 			<span className="telex-season-timeline__production-label">
 				{ p.title }
 			</span>

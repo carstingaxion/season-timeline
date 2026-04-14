@@ -4,7 +4,7 @@
  * Returns a resolved promise with an empty array by default.
  * Tests can override this via jest.mock() for specific scenarios.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

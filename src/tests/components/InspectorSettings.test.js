@@ -4,7 +4,7 @@
  * Verifies the sidebar panel renders correct controls and
  * handles attribute changes.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

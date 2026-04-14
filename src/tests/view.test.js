@@ -7,7 +7,7 @@
  * Since view.js is an IIFE that operates on DOM elements, we test it
  * by including the script and setting up the DOM before each test.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -150,7 +150,9 @@ describe( 'view.js frontend interactivity', () => {
 		const bar = block.querySelector( '.telex-season-timeline__bar' );
 		bar.click();
 
-		const wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 		expect( wrapper.classList.contains( 'is-zoomed' ) ).toBe( true );
 
 		const row = block.querySelector( '.telex-season-timeline__row' );
@@ -158,10 +160,14 @@ describe( 'view.js frontend interactivity', () => {
 	} );
 
 	it( 'should zoom in when a production trigger is clicked', () => {
-		const trigger = block.querySelector( '.telex-season-timeline__production-trigger' );
+		const trigger = block.querySelector(
+			'.telex-season-timeline__production-trigger'
+		);
 		trigger.click();
 
-		const wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 		expect( wrapper.classList.contains( 'is-zoomed' ) ).toBe( true );
 	} );
 
@@ -180,7 +186,9 @@ describe( 'view.js frontend interactivity', () => {
 		const bar = block.querySelector( '.telex-season-timeline__bar' );
 		bar.click();
 
-		const panel = block.querySelector( '.telex-season-timeline__expanded-panel' );
+		const panel = block.querySelector(
+			'.telex-season-timeline__expanded-panel'
+		);
 		expect( panel ).not.toBeNull();
 	} );
 
@@ -188,7 +196,9 @@ describe( 'view.js frontend interactivity', () => {
 		const bar = block.querySelector( '.telex-season-timeline__bar' );
 		bar.click();
 
-		const inlineBtn = block.querySelector( '.telex-season-timeline__zoom-out-inline' );
+		const inlineBtn = block.querySelector(
+			'.telex-season-timeline__zoom-out-inline'
+		);
 		expect( inlineBtn ).not.toBeNull();
 	} );
 
@@ -196,13 +206,19 @@ describe( 'view.js frontend interactivity', () => {
 		const bar = block.querySelector( '.telex-season-timeline__bar' );
 		bar.click();
 
-		const inlineBtn = block.querySelector( '.telex-season-timeline__zoom-out-inline' );
+		const inlineBtn = block.querySelector(
+			'.telex-season-timeline__zoom-out-inline'
+		);
 		inlineBtn.click();
 
-		const wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 		expect( wrapper.classList.contains( 'is-zoomed' ) ).toBe( false );
 
-		const panel = block.querySelector( '.telex-season-timeline__expanded-panel' );
+		const panel = block.querySelector(
+			'.telex-season-timeline__expanded-panel'
+		);
 		expect( panel ).toBeNull();
 	} );
 
@@ -216,7 +232,9 @@ describe( 'view.js frontend interactivity', () => {
 		} );
 		block.dispatchEvent( escapeEvent );
 
-		const wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 		expect( wrapper.classList.contains( 'is-zoomed' ) ).toBe( false );
 	} );
 
@@ -227,7 +245,9 @@ describe( 'view.js frontend interactivity', () => {
 		// Click on document body (outside the block).
 		document.body.click();
 
-		const wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 		expect( wrapper.classList.contains( 'is-zoomed' ) ).toBe( false );
 	} );
 
@@ -241,11 +261,15 @@ describe( 'view.js frontend interactivity', () => {
 		).not.toBeNull();
 
 		// Zoom out.
-		const inlineBtn = block.querySelector( '.telex-season-timeline__zoom-out-inline' );
+		const inlineBtn = block.querySelector(
+			'.telex-season-timeline__zoom-out-inline'
+		);
 		inlineBtn.click();
 
 		// Original trigger should be restored.
-		const trigger = block.querySelector( '.telex-season-timeline__production-trigger' );
+		const trigger = block.querySelector(
+			'.telex-season-timeline__production-trigger'
+		);
 		expect( trigger ).not.toBeNull();
 		expect( trigger.textContent ).toBe( 'West Side Story' );
 	} );
@@ -254,7 +278,9 @@ describe( 'view.js frontend interactivity', () => {
 		const bar = block.querySelector( '.telex-season-timeline__bar' );
 		bar.click();
 
-		const todayLine = block.querySelector( '.telex-season-timeline__today-line' );
+		const todayLine = block.querySelector(
+			'.telex-season-timeline__today-line'
+		);
 		expect( todayLine.classList.contains( 'is-hidden' ) ).toBe( true );
 	} );
 
@@ -262,10 +288,14 @@ describe( 'view.js frontend interactivity', () => {
 		const bar = block.querySelector( '.telex-season-timeline__bar' );
 		bar.click();
 
-		const inlineBtn = block.querySelector( '.telex-season-timeline__zoom-out-inline' );
+		const inlineBtn = block.querySelector(
+			'.telex-season-timeline__zoom-out-inline'
+		);
 		inlineBtn.click();
 
-		const todayLine = block.querySelector( '.telex-season-timeline__today-line' );
+		const todayLine = block.querySelector(
+			'.telex-season-timeline__today-line'
+		);
 		expect( todayLine.classList.contains( 'is-hidden' ) ).toBe( false );
 	} );
 
@@ -277,7 +307,9 @@ describe( 'view.js frontend interactivity', () => {
 		} );
 		bar.dispatchEvent( enterEvent );
 
-		const wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 		expect( wrapper.classList.contains( 'is-zoomed' ) ).toBe( true );
 	} );
 
@@ -289,7 +321,9 @@ describe( 'view.js frontend interactivity', () => {
 		} );
 		bar.dispatchEvent( spaceEvent );
 
-		const wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 		expect( wrapper.classList.contains( 'is-zoomed' ) ).toBe( true );
 	} );
 
@@ -298,14 +332,20 @@ describe( 'view.js frontend interactivity', () => {
 		bar.click();
 
 		// Close via inline button.
-		const inlineBtn = block.querySelector( '.telex-season-timeline__zoom-out-inline' );
+		const inlineBtn = block.querySelector(
+			'.telex-season-timeline__zoom-out-inline'
+		);
 		inlineBtn.click();
 
 		// Re-open via trigger.
-		const trigger = block.querySelector( '.telex-season-timeline__production-trigger' );
+		const trigger = block.querySelector(
+			'.telex-season-timeline__production-trigger'
+		);
 		trigger.click();
 
-		const wrapper = block.querySelector( '.telex-season-timeline__wrapper' );
+		const wrapper = block.querySelector(
+			'.telex-season-timeline__wrapper'
+		);
 		expect( wrapper.classList.contains( 'is-zoomed' ) ).toBe( true );
 	} );
 } );

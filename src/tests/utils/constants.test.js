@@ -3,7 +3,7 @@
  *
  * Verifies the shared constants used across the block's utility modules.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

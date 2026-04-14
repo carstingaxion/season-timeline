@@ -4,7 +4,7 @@
  * Provides date parsing, arithmetic, locale-aware formatting, and
  * month marker generation for the timeline axis.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -132,7 +132,12 @@ export function buildMonthMarkers( timelineStart, timelineEnd, totalDays ) {
  * @param {number} totalDays     - Total days in the timeline.
  * @return {number|null} The percentage offset, or null if today is out of range.
  */
-export function computeTodayPosition( today, timelineStart, timelineEnd, totalDays ) {
+export function computeTodayPosition(
+	today,
+	timelineStart,
+	timelineEnd,
+	totalDays
+) {
 	if ( today >= timelineStart && today <= timelineEnd ) {
 		return ( daysBetween( timelineStart, today ) / totalDays ) * 100;
 	}

@@ -1,6 +1,7 @@
 <?php
 
-/* =========================================================================
+/*
+=========================================================================
  * 5. BLOCK — Block Registration & Editor Locale Data
  * ====================================================================== */
 
@@ -83,7 +84,7 @@ class Telex_Season_Timeline_Block {
 	 * @return void
 	 */
 	public function register(): void {
-		register_block_type( __DIR__ . '/build/' );
+		register_block_type( SEASON_TIMELINE_CORE_PATH . '/build/' );
 	}
 
 	/**

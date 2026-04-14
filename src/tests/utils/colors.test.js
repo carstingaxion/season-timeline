@@ -4,7 +4,7 @@
  * Verifies deterministic color generation from string labels
  * and color map construction from production arrays.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -67,9 +67,7 @@ describe( 'colors', () => {
 		} );
 
 		it( 'should use "Unknown" as key for empty labels', () => {
-			const productions = [
-				{ color_label: '', genre: '' },
-			];
+			const productions = [ { color_label: '', genre: '' } ];
 
 			const map = buildColorMap( productions, 'color_label' );
 
@@ -77,9 +75,7 @@ describe( 'colors', () => {
 		} );
 
 		it( 'should fall back to genre field when color_label is missing', () => {
-			const productions = [
-				{ genre: 'Comedy' },
-			];
+			const productions = [ { genre: 'Comedy' } ];
 
 			const map = buildColorMap( productions, 'color_label' );
 
@@ -92,9 +88,7 @@ describe( 'colors', () => {
 		} );
 
 		it( 'should assign consistent colors for the same label', () => {
-			const productions = [
-				{ color_label: 'Dance' },
-			];
+			const productions = [ { color_label: 'Dance' } ];
 
 			const map = buildColorMap( productions, 'color_label' );
 			const expected = getColor( 'Dance', 0 );

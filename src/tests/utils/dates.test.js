@@ -4,7 +4,7 @@
  * Verifies date parsing, day arithmetic, locale-aware formatting,
  * month marker generation, and today-position computation.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -197,7 +197,12 @@ describe( 'dates', () => {
 			const today = new Date( '2025-09-15T00:00:00' );
 			const totalDays = daysBetween( start, end ) || 1;
 
-			const position = computeTodayPosition( today, start, end, totalDays );
+			const position = computeTodayPosition(
+				today,
+				start,
+				end,
+				totalDays
+			);
 
 			expect( position ).not.toBeNull();
 			expect( position ).toBeGreaterThan( 0 );
@@ -209,7 +214,12 @@ describe( 'dates', () => {
 			const end = new Date( '2025-09-30T00:00:00' );
 			const totalDays = daysBetween( start, end ) || 1;
 
-			const position = computeTodayPosition( start, start, end, totalDays );
+			const position = computeTodayPosition(
+				start,
+				start,
+				end,
+				totalDays
+			);
 
 			expect( position ).toBe( 0 );
 		} );
@@ -220,7 +230,9 @@ describe( 'dates', () => {
 			const today = new Date( '2025-08-15T00:00:00' );
 			const totalDays = daysBetween( start, end ) || 1;
 
-			expect( computeTodayPosition( today, start, end, totalDays ) ).toBeNull();
+			expect(
+				computeTodayPosition( today, start, end, totalDays )
+			).toBeNull();
 		} );
 
 		it( 'should return null when today is after the range', () => {
@@ -229,7 +241,9 @@ describe( 'dates', () => {
 			const today = new Date( '2025-10-15T00:00:00' );
 			const totalDays = daysBetween( start, end ) || 1;
 
-			expect( computeTodayPosition( today, start, end, totalDays ) ).toBeNull();
+			expect(
+				computeTodayPosition( today, start, end, totalDays )
+			).toBeNull();
 		} );
 
 		it( 'should return ~50% for the midpoint of the range', () => {
@@ -238,7 +252,12 @@ describe( 'dates', () => {
 			const today = new Date( '2025-09-11T00:00:00' );
 			const totalDays = 20;
 
-			const position = computeTodayPosition( today, start, end, totalDays );
+			const position = computeTodayPosition(
+				today,
+				start,
+				end,
+				totalDays
+			);
 
 			expect( position ).toBeCloseTo( 50, 0 );
 		} );

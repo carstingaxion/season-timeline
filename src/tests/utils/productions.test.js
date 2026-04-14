@@ -3,7 +3,7 @@
  *
  * Verifies production sorting, filtering, and timeline range computation.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
@@ -27,7 +27,7 @@ const sampleProductions = [
 	},
 	{
 		id: 2,
-		title: 'A Doll\'s House',
+		title: "A Doll's House",
 		start_date: '2025-10-03',
 		end_date: '2025-10-11',
 	},
@@ -42,16 +42,24 @@ const sampleProductions = [
 describe( 'productions', () => {
 	describe( 'sortProductions', () => {
 		it( 'should sort by upcoming (start_date) ascending', () => {
-			const shuffled = [ sampleProductions[ 2 ], sampleProductions[ 0 ], sampleProductions[ 1 ] ];
+			const shuffled = [
+				sampleProductions[ 2 ],
+				sampleProductions[ 0 ],
+				sampleProductions[ 1 ],
+			];
 			const sorted = sortProductions( shuffled, 'upcoming', 'asc' );
 
 			expect( sorted[ 0 ].title ).toBe( 'West Side Story' );
-			expect( sorted[ 1 ].title ).toBe( 'A Doll\'s House' );
+			expect( sorted[ 1 ].title ).toBe( "A Doll's House" );
 			expect( sorted[ 2 ].title ).toBe( 'Chicago' );
 		} );
 
 		it( 'should sort by upcoming descending', () => {
-			const sorted = sortProductions( sampleProductions, 'upcoming', 'desc' );
+			const sorted = sortProductions(
+				sampleProductions,
+				'upcoming',
+				'desc'
+			);
 
 			expect( sorted[ 0 ].title ).toBe( 'Chicago' );
 			expect( sorted[ 2 ].title ).toBe( 'West Side Story' );
@@ -60,16 +68,20 @@ describe( 'productions', () => {
 		it( 'should sort by title ascending', () => {
 			const sorted = sortProductions( sampleProductions, 'title', 'asc' );
 
-			expect( sorted[ 0 ].title ).toBe( 'A Doll\'s House' );
+			expect( sorted[ 0 ].title ).toBe( "A Doll's House" );
 			expect( sorted[ 1 ].title ).toBe( 'Chicago' );
 			expect( sorted[ 2 ].title ).toBe( 'West Side Story' );
 		} );
 
 		it( 'should sort by title descending', () => {
-			const sorted = sortProductions( sampleProductions, 'title', 'desc' );
+			const sorted = sortProductions(
+				sampleProductions,
+				'title',
+				'desc'
+			);
 
 			expect( sorted[ 0 ].title ).toBe( 'West Side Story' );
-			expect( sorted[ 2 ].title ).toBe( 'A Doll\'s House' );
+			expect( sorted[ 2 ].title ).toBe( "A Doll's House" );
 		} );
 
 		it( 'should not mutate the original array', () => {
@@ -84,7 +96,11 @@ describe( 'productions', () => {
 		} );
 
 		it( 'should handle single-item array', () => {
-			const result = sortProductions( [ sampleProductions[ 0 ] ], 'upcoming', 'asc' );
+			const result = sortProductions(
+				[ sampleProductions[ 0 ] ],
+				'upcoming',
+				'asc'
+			);
 			expect( result ).toHaveLength( 1 );
 			expect( result[ 0 ].title ).toBe( 'West Side Story' );
 		} );
@@ -93,7 +109,11 @@ describe( 'productions', () => {
 	describe( 'filterProductions', () => {
 		it( 'should filter out productions without start_date', () => {
 			const prods = [
-				{ title: 'Valid', start_date: '2025-09-01', end_date: '2025-09-10' },
+				{
+					title: 'Valid',
+					start_date: '2025-09-01',
+					end_date: '2025-09-10',
+				},
 				{ title: 'No Start', start_date: '', end_date: '2025-09-10' },
 			];
 
@@ -105,7 +125,11 @@ describe( 'productions', () => {
 
 		it( 'should filter out productions without end_date', () => {
 			const prods = [
-				{ title: 'Valid', start_date: '2025-09-01', end_date: '2025-09-10' },
+				{
+					title: 'Valid',
+					start_date: '2025-09-01',
+					end_date: '2025-09-10',
+				},
 				{ title: 'No End', start_date: '2025-09-01', end_date: '' },
 			];
 
@@ -127,7 +151,9 @@ describe( 'productions', () => {
 
 			// WSS ends 2025-09-21 which is before Oct 1 → excluded.
 			expect( result ).toHaveLength( 2 );
-			expect( result.find( ( p ) => p.title === 'West Side Story' ) ).toBeUndefined();
+			expect(
+				result.find( ( p ) => p.title === 'West Side Story' )
+			).toBeUndefined();
 		} );
 
 		it( 'should keep productions ending today when upcomingOnly is true', () => {
@@ -135,7 +161,9 @@ describe( 'productions', () => {
 			const result = filterProductions( sampleProductions, true, today );
 
 			// WSS ends 2025-09-21 which equals today → should be included.
-			expect( result.find( ( p ) => p.title === 'West Side Story' ) ).toBeDefined();
+			expect(
+				result.find( ( p ) => p.title === 'West Side Story' )
+			).toBeDefined();
 		} );
 
 		it( 'should return empty array when all are filtered out', () => {
@@ -152,7 +180,11 @@ describe( 'productions', () => {
 
 	describe( 'computeTimelineRange', () => {
 		it( 'should return the correct start, end, and totalDays', () => {
-			const range = computeTimelineRange( sampleProductions, false, new Date() );
+			const range = computeTimelineRange(
+				sampleProductions,
+				false,
+				new Date()
+			);
 
 			expect( range ).not.toBeNull();
 			expect( range.start.getFullYear() ).toBe( 2025 );
@@ -163,14 +195,22 @@ describe( 'productions', () => {
 
 		it( 'should clip start to today when upcomingOnly is true and today is after start', () => {
 			const today = new Date( '2025-10-01T00:00:00' );
-			const range = computeTimelineRange( sampleProductions, true, today );
+			const range = computeTimelineRange(
+				sampleProductions,
+				true,
+				today
+			);
 
 			expect( range.start.getTime() ).toBe( today.getTime() );
 		} );
 
 		it( 'should not clip start when today is before the earliest production', () => {
 			const today = new Date( '2025-01-01T00:00:00' );
-			const range = computeTimelineRange( sampleProductions, true, today );
+			const range = computeTimelineRange(
+				sampleProductions,
+				true,
+				today
+			);
 
 			expect( range.start.getMonth() ).toBe( 8 ); // September — not clipped.
 		} );

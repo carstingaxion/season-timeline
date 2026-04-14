@@ -76,16 +76,17 @@
  * its parent so outer blocks can control the palette.
  */
 .wp-block-telex-block-telex-season-timeline {
+
 	/* -- Color tokens ---------------------------------------------------- */
-	--telex-color-text-muted: color-mix(in srgb, currentColor 45%, transparent);
-	--telex-color-text-secondary: color-mix(in srgb, currentColor 65%, transparent);
-	--telex-color-text-dimmed: color-mix(in srgb, currentColor 50%, transparent);
-	--telex-color-border: color-mix(in srgb, currentColor 15%, transparent);
-	--telex-color-bg-subtle: color-mix(in srgb, currentColor 5%, transparent);
-	--telex-color-bg-track: color-mix(in srgb, currentColor 5%, transparent);
-	--telex-color-bg-track-mobile: color-mix(in srgb, currentColor 12%, transparent);
-	--telex-color-today: color-mix(in srgb, currentColor 35%, transparent);
-	--telex-color-axis-tick: color-mix(in srgb, currentColor 20%, transparent);
+	--telex-color-text-muted: color-mix(in srgb, currentcolor 45%, transparent);
+	--telex-color-text-secondary: color-mix(in srgb, currentcolor 65%, transparent);
+	--telex-color-text-dimmed: color-mix(in srgb, currentcolor 50%, transparent);
+	--telex-color-border: color-mix(in srgb, currentcolor 15%, transparent);
+	--telex-color-bg-subtle: color-mix(in srgb, currentcolor 5%, transparent);
+	--telex-color-bg-track: color-mix(in srgb, currentcolor 5%, transparent);
+	--telex-color-bg-track-mobile: color-mix(in srgb, currentcolor 12%, transparent);
+	--telex-color-today: color-mix(in srgb, currentcolor 35%, transparent);
+	--telex-color-axis-tick: color-mix(in srgb, currentcolor 20%, transparent);
 	--telex-color-accent: #6366f1;
 	--telex-color-tooltip-bg: #1f2937;
 	--telex-color-tooltip-text: #fff;
@@ -444,7 +445,7 @@
 
 		&:hover,
 		&:focus-visible {
-			color: color-mix(in srgb, currentColor 70%, transparent);
+			color: color-mix(in srgb, currentcolor 70%, transparent);
 			text-decoration: underline;
 		}
 
@@ -720,6 +721,7 @@
 
 		&:hover,
 		&:focus-visible {
+
 			.telex-season-timeline__event-dot {
 				transform: scale(1.4);
 				box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
@@ -743,7 +745,7 @@
 		width: var(--telex-dot-size);
 		height: var(--telex-dot-size);
 		z-index: 10;
-		border: var(--telex-dot-border) solid currentColor;
+		border: var(--telex-dot-border) solid currentcolor;
 		border-radius: 50%;
 		background: var(--telex-color-dot-bg);
 		box-shadow: 0 2px 6px var(--telex-color-dot-shadow);
@@ -900,6 +902,7 @@
  * Panel expand animation.
  */
 @keyframes telex-expand-panel-in {
+
 	0% {
 		opacity: 0;
 		transform: scaleX(0.15) scaleY(0);
@@ -915,6 +918,7 @@
  * Event dot entrance animation.
  */
 @keyframes telex-dot-appear {
+
 	from {
 		opacity: 0;
 		transform: translateX(-50%) scale(0.3);
@@ -930,6 +934,7 @@
  * Inline zoom-out button fade-in.
  */
 @keyframes telex-zoom-btn-fade-in {
+
 	from {
 		opacity: 0;
 		transform: translateY(2px);
@@ -945,6 +950,7 @@
  * List-mode dot entrance animation for narrow panels.
  */
 @keyframes telex-dot-list-appear {
+
 	from {
 		opacity: 0;
 		transform: translateY(4px);
@@ -965,7 +971,9 @@
  * Switches event dots from positioned mode to a flex-wrap list.
  */
 @container expanded-panel (max-width: 480px) {
+
 	.telex-season-timeline {
+
 		&__expanded-timeline {
 			display: none;
 		}
@@ -1033,12 +1041,15 @@
  * Medium expanded panel (481px – 700px).
  */
 @container expanded-panel (min-width: 481px) and (max-width: 700px) {
+
 	.telex-season-timeline {
+
 		&__expanded-dot-group {
 			max-width: 60px;
 		}
 
 		&__event-label {
+
 			&-date {
 				font-size: 9px;
 			}
@@ -1064,12 +1075,15 @@
  * Wide expanded panel (> 700px).
  */
 @container expanded-panel (min-width: 701px) {
+
 	.telex-season-timeline {
+
 		&__expanded-dot-group {
 			max-width: 90px;
 		}
 
 		&__event-label {
+
 			&-date {
 				font-size: 11px;
 			}
@@ -1090,7 +1104,9 @@
  * Collapses to a vertical stacked card layout per production.
  */
 @container timeline-block (max-width: 600px) {
+
 	.telex-season-timeline {
+
 		&__axis {
 			display: none;
 			width: 100%;
@@ -1195,7 +1211,9 @@
  * Legend items stack vertically.
  */
 @container timeline-block (max-width: 400px) {
+
 	.telex-season-timeline {
+
 		&__legend {
 			flex-direction: column;
 			gap: 6px;
@@ -1208,9 +1226,12 @@
    ========================================================================== */
 
 @supports not (container-type: inline-size) {
+
 	/** Narrow viewport fallback (< 600px). */
 	@media (max-width: 600px) {
+
 		.telex-season-timeline {
+
 			&__wrapper {
 				overflow: visible;
 			}
@@ -1307,7 +1328,9 @@
 
 	/** Very narrow viewport fallback (< 400px). */
 	@media (max-width: 400px) {
+
 		.telex-season-timeline {
+
 			&__legend {
 				flex-direction: column;
 				gap: 6px;

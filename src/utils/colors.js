@@ -4,7 +4,7 @@
  * Provides deterministic color generation from string labels and
  * color map construction for mapping taxonomy terms to hex colors.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

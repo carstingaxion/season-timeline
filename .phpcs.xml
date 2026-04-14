@@ -26,7 +26,6 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="gatherpress"/>
 				<element value="__NAMESPACE__"/>
 			</property>
 

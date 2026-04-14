@@ -4,7 +4,7 @@
  * Provides a mock useSelect hook that returns an empty array by default.
  * Tests can override this via jest.mock() for specific scenarios.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 

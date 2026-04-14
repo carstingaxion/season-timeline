@@ -5,12 +5,16 @@
  * and legend components. Handles data transformation from raw production
  * arrays into the computed values needed by child components.
  *
- * @package TelexSeasonTimeline
+ * @package
  * @since   0.1.0
  */
 
 import { useMemo } from '@wordpress/element';
-import { filterProductions, sortProductions, computeTimelineRange } from '../utils/productions';
+import {
+	filterProductions,
+	sortProductions,
+	computeTimelineRange,
+} from '../utils/productions';
 import { buildMonthMarkers, computeTodayPosition } from '../utils/dates';
 import { buildColorMap } from '../utils/colors';
 import TimelineAxis from './TimelineAxis';
@@ -33,7 +37,12 @@ import TimelineLegend from './TimelineLegend';
  * @param {boolean} props.upcomingOnly - Whether to exclude past productions.
  * @return {JSX.Element|null} The timeline preview, or null if no data.
  */
-export default function TimelinePreview( { productions, orderBy, order, upcomingOnly } ) {
+export default function TimelinePreview( {
+	productions,
+	orderBy,
+	order,
+	upcomingOnly,
+} ) {
 	/** @type {Date} Today at midnight. */
 	const today = useMemo( () => {
 		const d = new Date();
@@ -66,10 +75,19 @@ export default function TimelinePreview( { productions, orderBy, order, upcoming
 	const { start: timelineStart, end: timelineEnd, totalDays } = range;
 
 	/** @type {Array<{ label: string, left: number }>} Month axis markers. */
-	const monthMarkers = buildMonthMarkers( timelineStart, timelineEnd, totalDays );
+	const monthMarkers = buildMonthMarkers(
+		timelineStart,
+		timelineEnd,
+		totalDays
+	);
 
 	/** @type {number|null} Today marker percentage, or null if out of range. */
-	const todayLeft = computeTodayPosition( today, timelineStart, timelineEnd, totalDays );
+	const todayLeft = computeTodayPosition(
+		today,
+		timelineStart,
+		timelineEnd,
+		totalDays
+	);
 
 	return (
 		<div className="telex-season-timeline__wrapper">
