@@ -1,0 +1,212 @@
+# German translation for Season at a Glance Timeline.
+# Copyright (C) 2026 WordPress Telex
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Season at a Glance Timeline 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/season-timeline\n"
+"Last-Translator: WordPress Telex <telex@automattic.com>\n"
+"Language-Team: German <de@li.org>\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-04-14T10:01:10+02:00\n"
+"PO-Revision-Date: 2026-04-14 12:00+0200\n"
+"X-Generator: WP-CLI 2.7.1\n"
+"X-Domain: telex-season-timeline\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: src/edit.js:109
+msgid "Season at a Glance Timeline"
+msgstr "Spielzeit auf einen Blick"
+
+#. Description of the plugin
+msgid "A Gutenberg block that displays a theater season as an interactive horizontal timeline with color-coded production bars spanning performance date ranges."
+msgstr "Ein Gutenberg-Block, der eine Theaterspielzeit als interaktive horizontale Zeitleiste mit farbcodierten Produktionsbalken darstellt, die die Aufführungszeiträume umfassen."
+
+#. Author of the plugin
+msgid "WordPress Telex"
+msgstr "WordPress Telex"
+
+#. translators: %d: number of performances
+#: includes/classes/class-rest-api.php:191
+#: src/render.php:669
+msgid "%d performance"
+msgid_plural "%d performances"
+msgstr[0] "%d Vorstellung"
+msgstr[1] "%d Vorstellungen"
+
+#: includes/classes/class-taxonomy.php:88
+msgctxt "taxonomy general name"
+msgid "Seasons"
+msgstr "Spielzeiten"
+
+#: includes/classes/class-taxonomy.php:89
+msgctxt "taxonomy singular name"
+msgid "Season"
+msgstr "Spielzeit"
+
+#: includes/classes/class-taxonomy.php:90
+msgid "Search Seasons"
+msgstr "Spielzeiten durchsuchen"
+
+#: includes/classes/class-taxonomy.php:91
+msgid "All Seasons"
+msgstr "Alle Spielzeiten"
+
+#: includes/classes/class-taxonomy.php:92
+msgid "Parent Season"
+msgstr "Übergeordnete Spielzeit"
+
+#: includes/classes/class-taxonomy.php:93
+msgid "Parent Season:"
+msgstr "Übergeordnete Spielzeit:"
+
+#: includes/classes/class-taxonomy.php:94
+msgid "Edit Season"
+msgstr "Spielzeit bearbeiten"
+
+#: includes/classes/class-taxonomy.php:95
+msgid "Update Season"
+msgstr "Spielzeit aktualisieren"
+
+#: includes/classes/class-taxonomy.php:96
+msgid "Add New Season"
+msgstr "Neue Spielzeit hinzufügen"
+
+#: includes/classes/class-taxonomy.php:97
+msgid "New Season Name"
+msgstr "Neuer Spielzeitname"
+
+#: includes/classes/class-taxonomy.php:98
+msgid "Seasons"
+msgstr "Spielzeiten"
+
+#: src/render.php:113
+msgid "No season selected."
+msgstr "Keine Spielzeit ausgewählt."
+
+#: src/render.php:121
+#: src/render.php:130
+msgid "No productions found for this season."
+msgstr "Keine Produktionen für diese Spielzeit gefunden."
+
+#: src/render.php:144
+msgid "No productions with performance dates found."
+msgstr "Keine Produktionen mit Vorstellungsterminen gefunden."
+
+#: src/render.php:480
+#: src/render.php:661
+#: src/components/TimelineRow.js:40
+#: src/utils/colors.js:54
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: src/render.php:594
+msgid "Zoom out to full season view"
+msgstr "Zur gesamten Spielzeit zurückkehren"
+
+#: src/render.php:595
+msgid "Full Season"
+msgstr "Gesamte Spielzeit"
+
+#: src/render.php:603
+#: src/components/TimelineAxis.js:42
+msgid "Today"
+msgstr "Heute"
+
+#: src/render.php:617
+msgid "Timeline legend"
+msgstr "Legende der Zeitleiste"
+
+#: src/render.php:679
+msgid "%1$s: %2$s - %3$s, %4$s. Click to zoom in."
+msgstr "%1$s: %2$s – %3$s, %4$s. Klicken zum Vergrößern."
+
+#: src/render.php:688
+msgid "Expand timeline for %s"
+msgstr "Zeitleiste für %s aufklappen"
+
+#: src/components/InspectorSettings.js:57
+msgid "Loading…"
+msgstr "Wird geladen …"
+
+#: src/components/InspectorSettings.js:65
+msgid "Timeline Settings"
+msgstr "Zeitleisten-Einstellungen"
+
+#: src/components/InspectorSettings.js:68
+msgid "Season"
+msgstr "Spielzeit"
+
+#: src/components/InspectorSettings.js:77
+msgid "Color By"
+msgstr "Einfärben nach"
+
+#: src/components/InspectorSettings.js:86
+msgid "Order By"
+msgstr "Sortieren nach"
+
+#: src/components/InspectorSettings.js:90
+msgid "Upcoming Events"
+msgstr "Kommende Veranstaltungen"
+
+#: src/components/InspectorSettings.js:97
+msgid "Title"
+msgstr "Titel"
+
+#: src/components/InspectorSettings.js:111
+msgid "Ascending"
+msgstr "Aufsteigend"
+
+#: src/components/InspectorSettings.js:112
+msgid "Descending"
+msgstr "Absteigend"
+
+#: src/components/InspectorSettings.js:116
+msgid "Earliest or A–Z first."
+msgstr "Früheste oder A–Z zuerst."
+
+#: src/components/InspectorSettings.js:120
+msgid "Latest or Z–A first."
+msgstr "Späteste oder Z–A zuerst."
+
+#: src/components/InspectorSettings.js:133
+msgid "Upcoming only"
+msgstr "Nur Kommende"
+
+#: src/components/InspectorSettings.js:139
+msgid "Showing only upcoming and current productions."
+msgstr "Zeigt nur kommende und laufende Produktionen."
+
+#: src/components/InspectorSettings.js:143
+msgid "Showing the entire season."
+msgstr "Zeigt die gesamte Spielzeit."
+
+#: src/edit.js:68
+msgid "— Select a Season —"
+msgstr "— Spielzeit auswählen —"
+
+#: src/edit.js:113
+msgid "Select a season from the block settings to display the timeline."
+msgstr "Wähle eine Spielzeit in den Block-Einstellungen aus, um die Zeitleiste anzuzeigen."
+
+#: src/edit.js:137
+msgid "Loading productions…"
+msgstr "Produktionen werden geladen …"
+
+#: src/edit.js:151
+msgid "No productions with performance dates found for this season."
+msgstr "Keine Produktionen mit Vorstellungsterminen für diese Spielzeit gefunden."
+
+#: src/block.json
+msgctxt "block title"
+msgid "Season at a Glance Timeline"
+msgstr "Spielzeit auf einen Blick"
+
+#: src/block.json
+msgctxt "block description"
+msgid "Displays a theater season as an interactive horizontal timeline with color-coded production bars spanning performance date ranges."
+msgstr "Zeigt eine Theaterspielzeit als interaktive horizontale Zeitleiste mit farbcodierten Produktionsbalken, die die Aufführungszeiträume umfassen."

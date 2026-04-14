@@ -1,0 +1,209 @@
+# Copyright (C) 2026 WordPress Telex
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Season at a Glance Timeline 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/season-timeline\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-04-14T10:01:10+02:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.7.1\n"
+"X-Domain: telex-season-timeline\n"
+
+#. Plugin Name of the plugin
+#: src/edit.js:109
+msgid "Season at a Glance Timeline"
+msgstr ""
+
+#. Description of the plugin
+msgid "A Gutenberg block that displays a theater season as an interactive horizontal timeline with color-coded production bars spanning performance date ranges."
+msgstr ""
+
+#. Author of the plugin
+msgid "WordPress Telex"
+msgstr ""
+
+#. translators: %d: number of performances
+#: includes/classes/class-rest-api.php:191
+#: src/render.php:669
+msgid "%d performance"
+msgid_plural "%d performances"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/classes/class-taxonomy.php:88
+msgctxt "taxonomy general name"
+msgid "Seasons"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:89
+msgctxt "taxonomy singular name"
+msgid "Season"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:90
+msgid "Search Seasons"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:91
+msgid "All Seasons"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:92
+msgid "Parent Season"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:93
+msgid "Parent Season:"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:94
+msgid "Edit Season"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:95
+msgid "Update Season"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:96
+msgid "Add New Season"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:97
+msgid "New Season Name"
+msgstr ""
+
+#: includes/classes/class-taxonomy.php:98
+msgid "Seasons"
+msgstr ""
+
+#: src/render.php:113
+msgid "No season selected."
+msgstr ""
+
+#: src/render.php:121
+#: src/render.php:130
+msgid "No productions found for this season."
+msgstr ""
+
+#: src/render.php:144
+msgid "No productions with performance dates found."
+msgstr ""
+
+#: src/render.php:480
+#: src/render.php:661
+#: src/components/TimelineRow.js:40
+#: src/utils/colors.js:54
+msgid "Unknown"
+msgstr ""
+
+#: src/render.php:594
+msgid "Zoom out to full season view"
+msgstr ""
+
+#: src/render.php:595
+msgid "Full Season"
+msgstr ""
+
+#: src/render.php:603
+#: src/components/TimelineAxis.js:42
+msgid "Today"
+msgstr ""
+
+#: src/render.php:617
+msgid "Timeline legend"
+msgstr ""
+
+#: src/render.php:679
+msgid "%1$s: %2$s - %3$s, %4$s. Click to zoom in."
+msgstr ""
+
+#: src/render.php:688
+msgid "Expand timeline for %s"
+msgstr ""
+
+#: src/components/InspectorSettings.js:57
+msgid "Loading…"
+msgstr ""
+
+#: src/components/InspectorSettings.js:65
+msgid "Timeline Settings"
+msgstr ""
+
+#: src/components/InspectorSettings.js:68
+msgid "Season"
+msgstr ""
+
+#: src/components/InspectorSettings.js:77
+msgid "Color By"
+msgstr ""
+
+#: src/components/InspectorSettings.js:86
+msgid "Order By"
+msgstr ""
+
+#: src/components/InspectorSettings.js:90
+msgid "Upcoming Events"
+msgstr ""
+
+#: src/components/InspectorSettings.js:97
+msgid "Title"
+msgstr ""
+
+#: src/components/InspectorSettings.js:111
+msgid "Ascending"
+msgstr ""
+
+#: src/components/InspectorSettings.js:112
+msgid "Descending"
+msgstr ""
+
+#: src/components/InspectorSettings.js:116
+msgid "Earliest or A–Z first."
+msgstr ""
+
+#: src/components/InspectorSettings.js:120
+msgid "Latest or Z–A first."
+msgstr ""
+
+#: src/components/InspectorSettings.js:133
+msgid "Upcoming only"
+msgstr ""
+
+#: src/components/InspectorSettings.js:139
+msgid "Showing only upcoming and current productions."
+msgstr ""
+
+#: src/components/InspectorSettings.js:143
+msgid "Showing the entire season."
+msgstr ""
+
+#: src/edit.js:68
+msgid "— Select a Season —"
+msgstr ""
+
+#: src/edit.js:113
+msgid "Select a season from the block settings to display the timeline."
+msgstr ""
+
+#: src/edit.js:137
+msgid "Loading productions…"
+msgstr ""
+
+#: src/edit.js:151
+msgid "No productions with performance dates found for this season."
+msgstr ""
+
+#: src/block.json
+msgctxt "block title"
+msgid "Season at a Glance Timeline"
+msgstr ""
+
+#: src/block.json
+msgctxt "block description"
+msgid "Displays a theater season as an interactive horizontal timeline with color-coded production bars spanning performance date ranges."
+msgstr ""

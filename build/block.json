@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "telex/block-telex-season-timeline",
+  "version": "0.1.0",
+  "title": "Season at a Glance Timeline",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "Displays a theater season as an interactive horizontal timeline with color-coded production bars spanning performance date ranges.",
+  "example": {},
+  "attributes": {
+    "seasonId": {
+      "type": "number",
+      "default": 0
+    },
+    "colorBy": {
+      "type": "string",
+      "default": "gatherpress_topic"
+    },
+    "orderBy": {
+      "type": "string",
+      "default": "upcoming"
+    },
+    "order": {
+      "type": "string",
+      "default": "asc"
+    },
+    "upcomingOnly": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "textdomain": "telex-season-timeline",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

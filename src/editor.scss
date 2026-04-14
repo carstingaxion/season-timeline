@@ -1,0 +1,24 @@
+/**
+ * Season at a Glance Timeline — Editor-Only Styles
+ *
+ * Styles applied exclusively in the WordPress block editor. Adds a visible
+ * border and padding to the block wrapper so it's clearly delineated in
+ * the editor canvas, and ensures the placeholder has a minimum height.
+ *
+ * @package TelexSeasonTimeline
+ * @since   0.1.0
+ */
+
+.wp-block-telex-block-telex-season-timeline {
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 16px;
+	min-height: 100px;
+
+	/**
+	 * Placeholder component shown when no season is selected.
+	 */
+	.components-placeholder {
+		min-height: 120px;
+	}
+}
